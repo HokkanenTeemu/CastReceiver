@@ -36,6 +36,14 @@ import { AdsTracker, SenderTracker, ContentTracker } from './cast_analytics.js';
 const context = cast.framework.CastReceiverContext.getInstance();
 const playerManager = context.getPlayerManager();
 
+cast.framework.CastReceiverContext.getInstance().addCustomMessageListener('urn:x-cast:foobar', (message) => {
+  console.log('Received custom message:', message)
+})
+
+setInterval(() => {
+  cast.framework.CastReceiverContext.getInstance().sendCustomMessage('urn:x-cast:foobar', undefined, "Ping");
+}, 1000)
+
 /*
  * Constant to be used for fetching media by entity from sample repository.
  */
